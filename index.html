@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Elmwood Estates Scorecard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Elmwood GC">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+    <header>
+        <h1>Elmwood Estates G.C.</h1>
+        <p class="location">San Ramon, CA</p>
+    </header>
+
+    <main id="app-container">
+        <section class="summary-card">
+            <div class="summary-stat">
+                <span class="stat-label">Total Score</span>
+                <span id="total-score" class="stat-value">0</span>
+            </div>
+            <div class="summary-stat">
+                <span class="stat-label">Thru</span>
+                <span id="thru-holes" class="stat-value">0/18</span>
+            </div>
+            <div class="summary-stat">
+                <span class="stat-label">To Par</span>
+                <span id="relative-to-par" class="stat-value">E</span>
+            </div>
+        </section>
+
+        <section class="card-container">
+            <div class="card-header-row">
+                <span class="col-hole">Hole</span>
+                <span class="col-par">Par</span>
+                <span class="col-score">Score</span>
+            </div>
+            <div id="scorecard-rows">
+                </div>
+        </section>
+
+        <section class="controls">
+            <button id="reset-btn" class="btn btn-secondary">Start New Round</button>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        // Register Service Worker for offline PWA installation capability
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registered.'))
+                    .catch(err => console.log('Service Worker generation failed: ', err));
+            });
+        }
+    </script>
+</body>
+</html>

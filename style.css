@@ -1,0 +1,187 @@
+:root {
+    --bg-primary: #f4f6f8;
+    --surface: #ffffff;
+    --text-main: #1c1c1e;
+    --text-muted: #8e8e93;
+    --golf-green: #248a3d;
+    --golf-green-hover: #1e7333;
+    --danger: #b3261e;
+    --border-color: #e5e5ea;
+    --safe-area-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent; /* Removes flash on iOS clicks */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    line-height: 1.4;
+    padding-bottom: calc(40px + var(--safe-area-bottom));
+    user-select: none; /* Prevents text highlights during fast repetitive tapping */
+}
+
+header {
+    background-color: var(--golf-green);
+    color: white;
+    text-align: center;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 16px 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+header .location {
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+#app-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 12px;
+}
+
+/* Dashboard Summary Card styling */
+.summary-card {
+    display: flex;
+    justify-content: space-between;
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.summary-stat {
+    text-align: center;
+    flex: 1;
+}
+
+.summary-stat:not(:last-child) {
+    border-right: 1px solid var(--border-color);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* Scorecard Layout Matrix */
+.card-container {
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    margin-bottom: 24px;
+}
+
+.card-header-row {
+    display: flex;
+    background: #eef2f3;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #48484a;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.score-row {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.col-hole {
+    flex: 1;
+    font-weight: 600;
+}
+
+.col-par {
+    flex: 1;
+    color: var(--text-muted);
+}
+
+.col-score {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Large, iOS Touch-optimized Counter Controls */
+.counter-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: #fafafa;
+    font-size: 1.4rem;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.counter-btn:active {
+    background-color: #ebebeb;
+}
+
+.score-display {
+    min-width: 28px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.score-display.empty {
+    color: var(--border-color);
+}
+
+/* Control Buttons styling */
+.controls {
+    padding: 0 4px;
+}
+
+.btn {
+    width: 100%;
+    min-height: 50px; /* Oversized iPhone Touch Target */
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary {
+    background-color: #dfdfe2;
+    color: var(--text-main);
+}
+
+/* Double-Click State Overrides */
+.btn-secondary.confirm-state {
+    background-color: var(--danger) !important;
+    color: #ffffff !important;
+}
